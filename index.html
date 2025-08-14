@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>포즈 매칭 게임</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@4.3.0"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div class="panels">
+        <div class="panel left" id="leftPanel">
+          <div class="title">목표 포즈</div>
+          <div class="media">
+            <img id="poseImage" alt="포즈 이미지" />
+            <canvas id="poseCanvas"></canvas>
+          </div>
+        </div>
+        <div class="panel right" id="rightPanel">
+          <div class="title">웹캠</div>
+          <div class="media">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="liveCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress" id="progressContainer">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-text" id="progressText">일치도: 0%</div>
+      </div>
+
+      <div class="footer">
+        <div id="statusMsg">모델과 카메라를 초기화 중...</div>
+        <div id="finalTime"></div>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>
+
+
